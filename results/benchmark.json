@@ -1,0 +1,60 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.3.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "ARM64",
+    "processor": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc"
+  },
+  "seed": 42,
+  "rows": [
+    {
+      "n": 100,
+      "missing": 12,
+      "repeat": 5,
+      "number": 200,
+      "loop_min_s": 4.952750023221597e-05,
+      "loop_median_s": 4.977399978088215e-05,
+      "vectorized_min_s": 6.89304998377338e-05,
+      "vectorized_median_s": 6.909150019055233e-05,
+      "ratio_loop_over_vectorized": 0.7185135803281049,
+      "results_match": true
+    },
+    {
+      "n": 1000,
+      "missing": 107,
+      "repeat": 5,
+      "number": 20,
+      "loop_min_s": 0.0005417249980382621,
+      "loop_median_s": 0.0005456950020743534,
+      "vectorized_min_s": 8.24799994006753e-05,
+      "vectorized_median_s": 8.260500035248697e-05,
+      "ratio_loop_over_vectorized": 6.567955892029587,
+      "results_match": true
+    },
+    {
+      "n": 10000,
+      "missing": 1019,
+      "repeat": 5,
+      "number": 2,
+      "loop_min_s": 0.0058986500080209225,
+      "loop_median_s": 0.005955900007393211,
+      "vectorized_min_s": 0.00029600001289509237,
+      "vectorized_median_s": 0.0002989000058732927,
+      "ratio_loop_over_vectorized": 19.92787078057158,
+      "results_match": true
+    },
+    {
+      "n": 100000,
+      "missing": 10134,
+      "repeat": 5,
+      "number": 1,
+      "loop_min_s": 0.06254860002081841,
+      "loop_median_s": 0.06275790004292503,
+      "vectorized_min_s": 0.0024728000280447304,
+      "vectorized_median_s": 0.002492800005711615,
+      "ratio_loop_over_vectorized": 25.294645467258533,
+      "results_match": true
+    }
+  ]
+}

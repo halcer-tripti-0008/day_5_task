@@ -1,0 +1,16 @@
+[project]
+name = "ticket-analytics"
+version = "0.5.0"
+description = "Day 05 - NumPy numerical analysis utilities for the ticket analytics module"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+# Any warning (e.g. "Mean of empty slice") fails the test suite.
+filterwarnings = ["error"]

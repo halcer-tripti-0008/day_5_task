@@ -1,0 +1,53 @@
+
+=== Task A - arrays from ticket fields ===
+fields: ('priority', 'first_response_minutes', 'resolution_hours', 'reopen_count', 'satisfaction')
+resolution_hours: {'shape': (1000,), 'ndim': 1, 'size': 1000, 'dtype': 'float64', 'itemsize': 8, 'nbytes': 8000, 'c_contiguous': True}
+matrix: {'shape': (1000, 5), 'ndim': 2, 'size': 5000, 'dtype': 'float64', 'itemsize': 8, 'nbytes': 40000, 'c_contiguous': True}
+[OK ] hours.shape: predicted (1000,), actual (1000,)
+[OK ] matrix.shape: predicted (1000, 5), actual (1000, 5)
+[OK ] matrix.dtype: predicted 'float64', actual 'float64'
+[OK ] matrix.T.shape: predicted (5, 1000), actual (5, 1000)
+[OK ] matrix[:10, 1:3].shape (slice): predicted (10, 2), actual (10, 2)
+[OK ] matrix[0].shape (one ticket): predicted (5,), actual (5,)
+[OK ] matrix[:, [0]].shape (keep 2-D): predicted (1000, 1), actual (1000, 1)
+[OK ] matrix.reshape(-1).shape: predicted (5000,), actual (5000,)
+[OK ] concatenate rows shape: predicted (2000, 5), actual (2000, 5)
+[OK ] matrix.mean(axis=0).shape: predicted (5,), actual (5,)
+[OK ] matrix.mean(axis=1).shape: predicted (1000,), actual (1000,)
+int list -> dtype: int64 | with None -> dtype: float64
+
+=== Boolean masks / filtering ===
+mask: {'shape': (1000,), 'ndim': 1, 'size': 1000, 'dtype': 'bool', 'itemsize': 1, 'nbytes': 1000, 'c_contiguous': True}
+critical tickets: 87 rows, shape (87, 5)
+open tickets (NaN resolution): 107
+resolved in > 24h: 113
+
+=== Task B - vectorized vs loop summary ===
+   count: vectorized=893                    loop=893
+ missing: vectorized=107                    loop=107
+    mean: vectorized=13.696987681970885     loop=13.696987681970885
+     std: vectorized=10.451699090686981     loop=10.451699090686981
+     min: vectorized=1.01                   loop=1.01
+     max: vectorized=112.82                 loop=112.82
+  median: vectorized=11.03                  loop=11.03
+     p90: vectorized=26.028000000000002     loop=26.027999999999995
+column means (NaN ignored): [ 2.931 90.114 13.697  0.282  2.997]
+SLA: {'resolved': 893, 'open': 107, 'breached': 82, 'breach_rate': 0.09182530795072788}
+
+=== Broadcasting ===
+(1000, 5) with (5,)   -> (1000, 5)
+(1000, 1) with (1, 4) -> (1000, 4)
+(1000, 5) with (4,)   -> ValueError: shapes (1000, 5), (4,) are not broadcast-compatible: axis -1 (counted from the right) has sizes [4, 5]; sizes must be equal or 1
+z-score shape: (1000, 5) | column means after z-score ~0: [0. 0. 0. 0. 0.]
+pairwise hours[:3] - [8, 24] shape (3, 2) 
+ [[ -3.93 -19.93]
+ [ -2.92 -18.92]
+ [  1.88 -14.12]]
+
+=== Numerical reasoning ===
+0.1 + 0.2 == 0.3 ? False | repr: 0.30000000000000004
+np.isclose(0.1 + 0.2, 0.3): True
+np.sum of [1e16, 1, -1e16]: 0.0 | math.fsum: 1.0
+float32 vs float64 mean of 10M x 0.1: 0.10000001 0.1
+same seed -> same tickets: True | different seed differs: True
+NaN != NaN: True | np.mean with NaN: nan | summary ignores NaN: 1.0
